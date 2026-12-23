@@ -1,0 +1,40 @@
+variable,label
+share_white,White
+share_black,Black
+share_asian,Asian
+share_bangladeshi,Bangladeshi
+share_indian,Indian
+share_pakistani,Pakistani
+share_mixed,Mixed
+share_other_ethnic,Other ethnic group
+share_born_uk,UK-born
+share_born_africa,Africa-born
+share_born_middle_east_asia,Middle East/Asia-born
+share_arrived_2001_plus,Arrived since 2001
+share_arrived_2011_plus,Arrived since 2011
+share_limited_english,Limited English
+share_no_religion,No religion
+share_christian,Christian
+share_hindu,Hindu
+share_muslim,Muslim
+share_other_religion,Other religion
+share_children_0_19,Children aged 0–19
+share_young_adults_20_34,Adults aged 20–34
+share_older_65_plus,Adults aged 65+
+share_one_person_households,One-person households
+share_lone_parent_households,Lone-parent households
+share_large_households_5_plus,Large households (5+)
+share_multi_ethnic_households,Multi-ethnic households
+share_flats_or_tenements,Flats or tenements
+share_social_rent,Social rent
+share_private_rent,Private rent
+share_owned,Owner occupation
+share_no_car,No-car households
+share_nssec_high,High occupational class
+share_nssec_low,Low occupational class
+share_unemployed,Unemployment
+share_inactive,Economic inactivity
+share_professional_occupations,Professional occupations
+share_elementary_occupations,Elementary occupations
+share_no_qualifications,No qualifications
+share_level4_plus,Level 4+ qualifications
