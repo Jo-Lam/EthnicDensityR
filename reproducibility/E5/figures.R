@@ -30,9 +30,10 @@ p1 <- ggplot(corr, aes(group, characteristic, fill = correlation)) +
   scale_fill_gradient2(low = '#245794', mid = 'white', high = '#a82a25', limits = c(-1,1), name = 'Pearson r') +
   scale_x_discrete(position = 'top', labels = function(x) ifelse(x == 'Other ethnic group','Other\nethnic group',x)) +
   labs(x = NULL, y = NULL) +
-  theme(panel.grid = element_blank(), axis.text.x = element_text(size = 8, angle = 28, hjust = 0),
-        axis.text.y = element_text(size = 8.5), legend.position = 'bottom', plot.margin = margin(6,10,0,5))
+  theme(panel.grid = element_blank(), axis.text.x.top = element_text(size = 8, angle = 0, hjust = .5, margin = margin(b = 5)),
+        axis.text.y = element_text(size = 8.5), legend.position = 'bottom', plot.margin = margin(12,12,2,8))
 save(p1, 1, 6.7, 6.3)
+if ('--figure-1-only' %in% args) quit(save = 'no')
 
 read_signs <- function(prefix, name) {
   d <- readRDS(file.path(project, 'outputs', 'models', paste0('mgm_', prefix, '_', name, '.rds')))
@@ -68,7 +69,7 @@ p2 <- ggplot(top, aes(weight, reorder(characteristic, -rank), fill = direction))
         panel.spacing.x = unit(1.4,'lines'), panel.spacing.y = unit(.65,'lines'))
 save(p2, 2, 9.4, 5.7)
 
-classes <- c('High-High','Low-Low','High-Low','Low-High','Not significant','Not evaluated')
+classes <- c('High-High','Low-Low','High-Low','Low-High','Not significant')
 maps <- bind_rows(lapply(targets, function(t) read_csv(input(paste0('lisa_',t,'.csv')),
                                                        col_select = c(x,y,variable,cluster), show_col_types = FALSE))) |>
   mutate(group = panel(variable), cluster = factor(cluster, levels = classes))
@@ -86,7 +87,7 @@ p3 <- ggplot(maps, aes(x,y,colour=cluster)) +
                arrow=arrow(length=unit(2,'mm'),type='closed'), linewidth=.45) +
   geom_text(data=north,aes(x=x,y=yend+14000,label='N'),inherit.aes=FALSE,size=3) +
   facet_wrap(~group,ncol=4) + coord_equal(xlim=c(65000,680000),ylim=c(0,675000)) +
-  scale_colour_manual(values=setNames(c('#a41426','#185f9c','#cf5c24','#3591a3','#c6c6c6','#737373'),classes),drop=FALSE) +
+  scale_colour_manual(values=setNames(c('#a41426','#185f9c','#cf5c24','#3591a3','#c6c6c6'),classes),drop=FALSE) +
   guides(colour=guide_legend(nrow=1, override.aes=list(size=3,alpha=1,shape=15))) +
   labs(colour=NULL) + theme_void(base_size=10,base_family='Arial') +
   theme(strip.text=element_text(face='bold',margin=margin(2,0,2,0)),legend.position='bottom',
